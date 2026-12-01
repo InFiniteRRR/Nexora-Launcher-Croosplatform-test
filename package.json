@@ -1,0 +1,61 @@
+{
+  "name": "nexora-launcher",
+  "productName": "NEXORA Launcher",
+  "version": "1.1.0-beta.1",
+  "private": true,
+  "description": "NEXORA Launcher beta desktop app",
+  "author": "NEXORA",
+  "main": "electron/main.cjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test electron/*.test.cjs",
+    "dist:linux": "electron-builder --linux AppImage deb",
+    "dist:mac": "electron-builder --mac dmg --x64 --arm64"
+  },
+  "dependencies": {
+    "@xmcl/core": "^2.16.3",
+    "@xmcl/installer": "^6.4.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "skinview3d": "^3.4.2"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "gg.nexora.launcher",
+    "productName": "NEXORA Launcher",
+    "files": [
+      "electron/**/*",
+      "ui/dist/**/*",
+      "assets/**/*",
+      "package.json",
+      "!**/*.test.cjs"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Game",
+      "icon": "assets/icons/nexora.png",
+      "maintainer": "NEXORA"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.games",
+      "icon": "assets/icons/nexora.icns"
+    }
+  }
+}
